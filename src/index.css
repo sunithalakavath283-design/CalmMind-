@@ -1,0 +1,180 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-mist-50: #f6f8f7;
+  --color-mist-100: #ebf0ee;
+  --color-mist-200: #dce4e0;
+  --color-mist-300: #c3d0ca;
+  --color-mist-400: #93a79f;
+  --color-mist-500: #5d736b;
+  --color-mist-600: #465a53;
+  --color-mist-700: #2f403b;
+  --color-mist-800: #1f2e29;
+  --color-mist-900: #14211d;
+  --color-mist-950: #0d1613;
+
+  --color-pine-600: #1d6a5e;
+  --color-pine-700: #155249;
+  --color-pine-800: #0f3f38;
+  --color-pine-400: #4db3a2;
+  --color-pine-300: #72c7b8;
+}
+
+:root {
+  color-scheme: light;
+  --surface-canvas: #f6f8f7;
+  --surface-card: #ffffff;
+  --surface-muted: #eef3f1;
+  --border-hairline: #dce4e0;
+  --text-primary: #14211d;
+  --text-secondary: #4a5e58;
+  --accent-primary: #1d6a5e;
+  --accent-primary-hover: #155249;
+  --accent-soft: #e6f2ef;
+}
+
+.dark {
+  color-scheme: dark;
+  --surface-canvas: #0d1613;
+  --surface-card: #15211d;
+  --surface-muted: #1b2a25;
+  --border-hairline: #263933;
+  --text-primary: #edf3f1;
+  --text-secondary: #a1b5ae;
+  --accent-primary: #4db3a2;
+  --accent-primary-hover: #64c4b4;
+  --accent-soft: #16332d;
+}
+
+.high-contrast {
+  --surface-canvas: #ffffff;
+  --surface-card: #ffffff;
+  --surface-muted: #f0f0f0;
+  --border-hairline: #111111;
+  --text-primary: #000000;
+  --text-secondary: #1f1f1f;
+  --accent-primary: #004d40;
+  --accent-primary-hover: #00332b;
+  --accent-soft: #e0f2f1;
+}
+
+.dark.high-contrast {
+  --surface-canvas: #000000;
+  --surface-card: #0a0a0a;
+  --surface-muted: #141414;
+  --border-hairline: #e5e5e5;
+  --text-primary: #ffffff;
+  --text-secondary: #e5e5e5;
+  --accent-primary: #7cf0da;
+  --accent-primary-hover: #a6f7e7;
+  --accent-soft: #002b24;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[data-font-scale="large"] {
+  font-size: 112.5%;
+}
+
+html[data-font-scale="xlarge"] {
+  font-size: 125%;
+}
+
+body {
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Reduced motion support (OS preference or user toggle) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Accessible visible focus rings */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Subtle custom range input */
+input[type="range"].calm-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--border-hairline);
+  cursor: pointer;
+}
+
+input[type="range"].calm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  border: 2px solid var(--surface-card);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].calm-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].calm-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  border: 2px solid var(--surface-card);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+}
+
+/* Hide scrollbars cleanly where appropriate */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Remix CalmaMind",
+  "description": "Accessible stress-relief sanctuary with guided breathing, situational reset protocols, adaptive soundscapes, mood tracking, and flexible wellness plans.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
